@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — Ақылды қала платформасы</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        body {
+            background: linear-gradient(135deg, #141E30, #243B55);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            padding: 40px 50px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.3);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .profile-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #00ffb7;
+            margin-bottom: 15px;
+        }
+
+        .profile-card h2 {
+            font-weight: 600;
+            color: #00ffb7;
+        }
+
+        .info {
+            text-align: left;
+            margin-top: 25px;
+        }
+
+        .info p {
+            font-size: 1rem;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .btn-custom {
+            background: #00ffb7;
+            border: none;
+            color: #000;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 10px 20px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-custom:hover {
+            background: #00d9a4;
+            transform: translateY(-3px);
+        }
+
+        .back-btn {
+            margin-top: 25px;
+            display: inline-block;
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover { color: #00ffb7; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+<div class="profile-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Пайдаланушы аватары">
+    <h2 th:text="${session.user.username}">Аты-жөні</h2>
+    <p class="text-muted" th:text="'Рөлі: ' + ${session.user.role}">Қарапайым тұрғын</p>
+
+    <div class="info">
+        <p><i class="fa-solid fa-envelope"></i> <strong>Email:</strong> <span th:text="${session.user.email}">user@email.com</span></p>
+        <p><i class="fa-solid fa-map-marker-alt"></i> <strong>Мекенжай:</strong> <span th:text="${session.user.address}">Астана қаласы</span></p>
+        <p><i class="fa-solid fa-phone"></i> <strong>Байланыс:</strong> <span th:text="${session.user.phone}">+7 (777) 777 7777</span></p>
+    </div>
+
+    <a href="/edit-profile" class="btn btn-custom"><i class="fa-solid fa-pen"></i> Профильді өзгерту</a>
+
+    <a href="/" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Басты бетке оралу</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
